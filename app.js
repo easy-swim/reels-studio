@@ -1014,8 +1014,8 @@ function seekTo(t) {
 /* ---------------- MP4 저장 ---------------- */
 const EX = { busy: false, cancel: false, nodes: [] };
 
-function pickMime() {
-  if (!window.MediaRecorder) return '';
+function mimeCandidates() {
+  if (!window.MediaRecorder) return [];
   const list = [
     'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
     'video/mp4;codecs=avc1.42E01E',
@@ -1024,34 +1024,16 @@ function pickMime() {
     'video/webm;codecs=vp8,opus',
     'video/webm'
   ];
+  const out = [];
   for (const m of list) {
-    try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (e) {}
+    try { if (MediaRecorder.isTypeSupported(m)) out.push(m); } catch (e) {}
   }
-  return '';
+  return out;
 }
+function pickMime() { return mimeCandidates()[0] || ''; }
 
-async function exportVideo() {
-  if (EX.busy) return;
-  if (!S.clips.length) { toast('영상 클립을 먼저 추가해 주세요'); return; }
-  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
-    toast('이 브라우저는 영상 저장을 지원하지 않아요. 사파리 최신 버전에서 열어 주세요'); return;
-  }
-  const mime = pickMime();
-  if (!mime) { toast('영상 저장 형식을 찾지 못했어요'); return; }
-
-  EX.busy = true; EX.cancel = false;
-  stopPlayback();
-  const dur = timelineDur();
-  openSheet('exportSheet');
-  $('#expTitle').textContent = '영상을 만드는 중…';
-  $('#expNote').textContent = '화면을 켜 둔 채로 기다려 주세요. (약 ' + Math.ceil(dur) + '초)';
-  $('#expBar').style.width = '0%';
-  $('#expDone').classList.add('hidden');
-  $('#expCancel').classList.remove('hidden');
-
-  // 폰트 준비
-  try { await Promise.all(FONTS.map(f => document.fonts.load(`800 40px ${f.css}`).catch(() => {}))); } catch (e) {}
-
+/** 한 번 녹화. 반환: {blob, err} */
+async function recordAttempt(mime, dur) {
   const W = 1080, H = 1920;
   const cvs = document.createElement('canvas'); cvs.width = W; cvs.height = H;
   const ctx = cvs.getContext('2d', { alpha: false });
@@ -1059,25 +1041,24 @@ async function exportVideo() {
 
   const stream = cvs.captureStream(30);
   const ac = ensureAudio(); await ac.resume();
-  exportDest = ac.createMediaStreamDestination();
-  exportGain = ac.createGain(); exportGain.gain.value = 1;
-  master.connect(exportGain); exportGain.connect(exportDest);
-  exportDest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+  const dest = ac.createMediaStreamDestination();
+  const gain = ac.createGain(); gain.gain.value = 1;
+  master.connect(gain); gain.connect(dest);
+  dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
 
   let rec;
   try { rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 9000000, audioBitsPerSecond: 128000 }); }
-  catch (e) { cleanupExport(); toast('녹화를 시작하지 못했어요'); return; }
+  catch (e) { try { master.disconnect(gain); } catch (_) {} return { blob: null, err: 'ctor:' + e.name }; }
 
-  const chunks = [];
+  const chunks = []; let recErr = null;
   rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
-  rec.onerror = e => { window.__expError = String((e && e.error && e.error.name) || e); };
+  rec.onerror = e => { recErr = String((e && e.error && e.error.name) || 'error'); };
   const stopped = new Promise(res => { rec.onstop = res; });
 
-  // 재생 위치 0으로, 첫 클립 준비 (프리롤: 영상이 실제로 움직인 뒤에 녹화 시작)
   S.playhead = 0; P.active = -1;
   unmuteClips();
   S.clips.forEach(c => { if (c.kind === 'video') { try { c.el.playbackRate = c.speed; c.el.currentTime = c.in; } catch (e) {} } });
-  await sleep(140);
+  await sleep(130);
   syncActiveClip(0, true);
 
   const waitFrom = performance.now();
@@ -1093,6 +1074,7 @@ async function exportVideo() {
   await sleep(60);
   const t0 = performance.now();
   const audioAt = ac.currentTime + 0.02;
+  const nodes = [];
   S.audios.forEach(a => {
     if (!a.buffer) return;
     if (a.start + a.buffer.duration <= startOffset) return;
@@ -1101,8 +1083,8 @@ async function exportVideo() {
     if (delay < 0) { bufOff = -delay; delay = 0; }
     const src = ac.createBufferSource(); src.buffer = a.buffer;
     const g = ac.createGain(); g.gain.value = a.vol;
-    src.connect(g); g.connect(exportGain);
-    try { src.start(audioAt + delay, bufOff); EX.nodes.push({ src, g }); } catch (e) {}
+    src.connect(g); g.connect(gain);
+    try { src.start(audioAt + delay, bufOff); nodes.push({ src, g }); } catch (e) {}
   });
 
   await new Promise(resolve => {
@@ -1119,29 +1101,70 @@ async function exportVideo() {
   });
 
   pauseAllVideos();
-  rec.stop();
+  try { rec.stop(); } catch (e) {}
   await stopped;
-  cleanupExport();
+  nodes.forEach(({ src, g }) => { try { src.stop(); } catch (e) {} try { g.disconnect(); } catch (e) {} });
+  try { master.disconnect(gain); } catch (e) {}
+  try { gain.disconnect(); } catch (e) {}
+  try { stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+  return { blob: new Blob(chunks, { type: mime.split(';')[0] }), err: recErr };
+}
+
+async function exportVideo() {
+  if (EX.busy) return;
+  if (!S.clips.length) { toast('영상 클립을 먼저 추가해 주세요'); return; }
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
+    toast('이 브라우저는 영상 저장을 지원하지 않아요. 사파리 최신 버전에서 열어 주세요'); return;
+  }
+  const cands = mimeCandidates();
+  if (!cands.length) { toast('영상 저장 형식을 찾지 못했어요'); return; }
+
+  EX.busy = true; EX.cancel = false;
+  stopPlayback();
+  const dur = timelineDur();
+  openSheet('exportSheet');
+  $('#expTitle').textContent = '영상을 만드는 중…';
+  $('#expNote').textContent = '화면을 켜 둔 채로 기다려 주세요. (약 ' + Math.ceil(dur) + '초)';
+  $('#expBar').style.width = '0%';
+  $('#expDone').classList.add('hidden');
+  $('#expCancel').classList.remove('hidden');
+
+  try { await Promise.all(FONTS.map(f => document.fonts.load(`800 40px ${f.css}`).catch(() => {}))); } catch (e) {}
+
+  let blob = null, used = '', lastErr = '', tries = 0;
+  const maxTries = Math.min(cands.length, 2);
+  for (let i = 0; i < maxTries; i++) {
+    if (EX.cancel) break;
+    tries = i + 1;
+    if (i > 0) $('#expNote').textContent = '다른 형식으로 다시 시도하는 중…';
+    $('#expBar').style.width = '0%';
+    const r = await recordAttempt(cands[i], dur);
+    lastErr = r.err || '';
+    if (r.blob && r.blob.size > 12000 && !r.err) { blob = r.blob; used = cands[i]; break; }
+    if (r.err) lastErr = r.err;
+  }
+
+  EX.busy = false;
+  pauseAllVideos();
+  window.__lastExport = { size: blob ? blob.size : 0, mime: used, err: lastErr, tries };
 
   if (EX.cancel) { closeSheet(); toast('저장을 취소했어요'); return; }
-
-  const type = mime.split(';')[0];
-  const blob = new Blob(chunks, { type });
-  window.__lastExport = { size: blob.size, chunks: chunks.length, mime, err: window.__expError || null };
-  if (!blob.size) {
+  if (!blob || blob.size < 12000) {
     $('#expTitle').textContent = '영상을 만들지 못했어요';
-    $('#expNote').textContent = '화면을 켜 둔 채 다시 시도해 주세요. (' + (window.__expError || 'no data') + ')';
+    $('#expNote').textContent = '화면을 켜 둔 채 한 번 더 시도해 주세요. (' + (lastErr || 'no data') + ')';
     $('#expCancel').classList.add('hidden');
     toast('영상 데이터가 비었어요. 다시 시도해 주세요');
     return;
   }
+
+  const type = used.split(';')[0];
   const ext = type === 'video/mp4' ? 'mp4' : 'webm';
   const name = '이지스윔_릴스_' + new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '') + '.' + ext;
   const url = URL.createObjectURL(blob);
   const a = $('#expDownload');
   a.href = url; a.download = name; a.textContent = '⬇︎ ' + name + ' (' + (blob.size / 1048576).toFixed(1) + 'MB)';
   $('#expTitle').textContent = '저장 준비 완료!';
-  $('#expNote').textContent = type === 'video/mp4' ? 'MP4로 만들었어요.' : '이 브라우저는 WebM으로 저장돼요.';
+  $('#expNote').textContent = type === 'video/mp4' ? 'MP4로 만들었어요. (iPhone은 파일 앱 → 공유 → 사진 앱 저장)' : '이 브라우저는 WebM으로 저장돼요.';
   $('#expDone').classList.remove('hidden');
   $('#expCancel').classList.add('hidden');
   try { a.click(); } catch (e) {}
@@ -1151,11 +1174,6 @@ async function exportVideo() {
 function cleanupExport() {
   EX.busy = false;
   pauseAllVideos();
-  EX.nodes.forEach(({ src, g }) => { try { src.stop(); } catch (e) {} try { g.disconnect(); } catch (e) {} });
-  EX.nodes = [];
-  try { if (exportGain && master) master.disconnect(exportGain); } catch (e) {}
-  try { if (exportGain) exportGain.disconnect(); } catch (e) {}
-  exportGain = null; exportDest = null;
 }
 
 /* ---------------- 패널 UI ---------------- */
