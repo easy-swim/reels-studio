@@ -1040,6 +1040,7 @@ function mimeCandidates() {
   for (const m of list) {
     try { if (MediaRecorder.isTypeSupported(m)) out.push(m); } catch (e) {}
   }
+  if (!out.length) out.push(''); // 브라우저 기본 형식으로 마지막 시도
   return out;
 }
 function pickMime() { return mimeCandidates()[0] || ''; }
@@ -1059,8 +1060,12 @@ async function recordAttempt(mime, dur) {
   dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
 
   let rec;
-  try { rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 9000000, audioBitsPerSecond: 128000 }); }
-  catch (e) { try { master.disconnect(gain); } catch (_) {} return { blob: null, err: 'ctor:' + e.name }; }
+  try {
+    const opts = { videoBitsPerSecond: 9000000, audioBitsPerSecond: 128000 };
+    if (mime) opts.mimeType = mime;
+    rec = new MediaRecorder(stream, opts);
+  } catch (e) { try { master.disconnect(gain); } catch (_) {} return { blob: null, err: 'ctor:' + e.name }; }
+  const actual = (rec.mimeType || mime || 'video/mp4');
 
   const chunks = []; let recErr = null;
   rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
@@ -1119,7 +1124,7 @@ async function recordAttempt(mime, dur) {
   try { master.disconnect(gain); } catch (e) {}
   try { gain.disconnect(); } catch (e) {}
   try { stream.getTracks().forEach(t => t.stop()); } catch (e) {}
-  return { blob: new Blob(chunks, { type: mime.split(';')[0] }), err: recErr };
+  return { blob: new Blob(chunks, { type: actual.split(';')[0] }), err: recErr, actual };
 }
 
 async function exportVideo() {
@@ -1152,7 +1157,7 @@ async function exportVideo() {
     $('#expBar').style.width = '0%';
     const r = await recordAttempt(cands[i], dur);
     lastErr = r.err || '';
-    if (r.blob && r.blob.size > 12000 && !r.err) { blob = r.blob; used = cands[i]; break; }
+    if (r.blob && r.blob.size > 12000 && !r.err) { blob = r.blob; used = r.actual || cands[i]; break; }
     if (r.err) lastErr = r.err;
   }
 
