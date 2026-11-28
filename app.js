@@ -454,8 +454,11 @@ function renderFrame() {
   updateStageTag();
 }
 
-/* 텍스트 줄바꿈 (DOM·캔버스 동일 기준) */
-function wrapLines(text, st) {
+/* 텍스트 줄바꿈 (DOM·캔버스 동일 기준) — 프레임마다 재계산하지 않도록 캐시 */
+const wrapCache = new Map();
+function wrapLines(text, st, key) {
+  const ck = key ? key + '|' + text + '|' + st.weight + '|' + st.size + '|' + st.font + '|' + st.letterSpacing : null;
+  if (ck && wrapCache.has(ck)) return wrapCache.get(ck);
   measureCtx.font = `${st.weight} ${st.size}px ${st.font}`;
   const maxW = DESIGN_W * 0.86;
   const out = [];
@@ -472,6 +475,7 @@ function wrapLines(text, st) {
     }
     out.push(cur);
   });
+  if (ck) { if (wrapCache.size > 400) wrapCache.clear(); wrapCache.set(ck, out); }
   return out;
 }
 
@@ -490,7 +494,7 @@ function drawSubtitle(ctx, W, H, sub) {
   if (!sub.text) return;
   const st = sub.style, k = W / DESIGN_W;
   const size = st.size * k;
-  const lines = wrapLines(sub.text, st);
+  const lines = wrapLines(sub.text, st, sub.id);
   const lineH = size * st.lineHeight;
   const cx = sub.x * W, cy = sub.y * H;
   ctx.save();
@@ -581,7 +585,7 @@ function paintSubEl(s) {
   if (!fillEl) { fillEl = document.createElement('div'); fillEl.className = 't fill'; }
   if (!strokeEl.parentNode) stack.appendChild(strokeEl);
   if (!fillEl.parentNode) stack.appendChild(fillEl);
-  const lines = wrapLines(s.text || '', st).join('\n');
+  const lines = wrapLines(s.text || '', st, s.id).join('\n');
   [strokeEl, fillEl].forEach(t => {
     t.textContent = lines;
     t.style.fontFamily = st.font;
