@@ -1014,16 +1014,24 @@ function seekTo(t) {
 /* ---------------- MP4 저장 ---------------- */
 const EX = { busy: false, cancel: false, nodes: [] };
 
+function isSafariUA() {
+  const ua = navigator.userAgent || '';
+  return /Safari/.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|SamsungBrowser/.test(ua);
+}
 function mimeCandidates() {
   if (!window.MediaRecorder) return [];
-  const list = [
+  const mp4 = [
     'video/mp4',
     'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
-    'video/mp4;codecs=avc1.42E01E',
+    'video/mp4;codecs=avc1.42E01E'
+  ];
+  const webm = [
     'video/webm;codecs=vp9,opus',
     'video/webm;codecs=vp8,opus',
     'video/webm'
   ];
+  // 아이폰 사파리 = MP4(H.264/AAC), 그 외 크롬류 = WebM (MP4에 VP9로 담기는 것 방지)
+  const list = isSafariUA() ? [...mp4, ...webm] : [...webm, ...mp4];
   const out = [];
   for (const m of list) {
     try { if (MediaRecorder.isTypeSupported(m)) out.push(m); } catch (e) {}
