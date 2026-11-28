@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>이지스윔 릴스 스튜디오</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FFFAF2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="릴스 스튜디오">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='21' r='14' fill='%23fff' stroke='%238E7CFF' stroke-width='3'/%3E%3Ccircle cx='15' cy='19' r='2' fill='%234A4560'/%3E%3Ccircle cx='25' cy='19' r='2' fill='%234A4560'/%3E%3Cpath d='M16.5 25 Q20 27.5 23.5 25' stroke='%234A4560' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Nanum+Myeongjo:wght@400;700;800&family=Gugi&family=Yeon+Sung&family=Poor+Story&family=Song+Myung&family=Gaegu:wght@400;700&family=Hi+Melody&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="top">
+    <div class="brand">
+      <span class="brand-ico" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9A8FF"/><stop offset="1" stop-color="#6FD3E3"/></linearGradient></defs>
+          <circle cx="20" cy="21" r="14" fill="#fff" stroke="url(#lg)" stroke-width="3"/>
+          <circle cx="15" cy="19" r="1.9" fill="#4A4560"/><circle cx="25" cy="19" r="1.9" fill="#4A4560"/>
+          <path d="M16.5 25 Q20 27.5 23.5 25" stroke="#4A4560" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <ellipse cx="10.8" cy="23.5" rx="2.4" ry="1.6" fill="#FFC9DC"/><ellipse cx="29.2" cy="23.5" rx="2.4" ry="1.6" fill="#FFC9DC"/>
+        </svg>
+      </span>
+      <div class="brand-txt">
+        <b>이지스윔 릴스 스튜디오</b>
+        <span>9:16 자막 · 컷편집 · MP4 저장</span>
+      </div>
+    </div>
+    <button class="icon-btn" id="menuBtn" aria-label="메뉴">⋯</button>
+  </header>
+
+  <main class="stage-wrap" id="stageWrap">
+    <div class="stage" id="stage">
+      <canvas id="preview"></canvas>
+      <div class="ov" id="ovLayer"></div>
+      <div class="stage-empty" id="stageEmpty">
+        <div class="se-ico">🎬</div>
+        <p>사진첩에서 영상을<br>골라 주세요</p>
+        <label class="ghost-btn">＋ 사진첩·영상
+          <input type="file" id="videoInputEmpty" accept="video/*,image/*" multiple>
+        </label>
+      </div>
+      <div class="stage-tag" id="stageTag"></div>
+      <button class="expand-btn" id="expandBtn" aria-label="크게 보기">⛶</button>
+    </div>
+  </main>
+
+  <section class="transport">
+    <button class="play-btn" id="playBtn" aria-label="재생">▶</button>
+    <div class="time">
+      <span id="tCur">0:00.0</span><i>/</i><span id="tTot" class="dim">0:00.0</span>
+    </div>
+    <button class="pill" id="splitBtn">✂️ 분할</button>
+    <button class="pill primary" id="saveBtn">MP4 저장</button>
+  </section>
+
+  <section class="timeline">
+    <div class="tl-legend">
+      <span><i class="dot clip"></i>영상</span>
+      <span><i class="dot sub"></i>자막</span>
+      <span><i class="dot aud"></i>소리</span>
+      <span class="tl-hint" id="tlHint">타임라인을 끌어 재생 위치를 옮겨요</span>
+    </div>
+    <div class="tl-scroll" id="tlScroll">
+      <div class="tl-inner" id="tlInner">
+        <div class="ruler" id="ruler"></div>
+        <div class="track clip" id="trClip"></div>
+        <div class="track sub" id="trSub"></div>
+        <div class="track aud" id="trAudio"></div>
+        <div class="playhead" id="playhead"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="clip" class="on">구간·자막</button>
+    <button data-tab="sticker">스티커</button>
+    <button data-tab="font">폰트·디자인</button>
+    <button data-tab="media">미디어·BGM</button>
+  </nav>
+
+  <section class="panel" id="panel">
+
+    <!-- 구간 · 자막 -->
+    <div class="pane on" data-pane="clip">
+      <div class="btn-row">
+        <label class="solid-btn">＋ 사진첩·영상
+          <input type="file" id="videoInput" accept="video/*,image/*" multiple>
+        </label>
+        <button class="ghost-btn" id="addSubBtn">＋ 자막</button>
+        <button class="ghost-btn" id="scriptBtn">📋 대본 한 번에 넣기</button>
+        <button class="ghost-btn toggle" id="dragAddBtn">✏️ 드래그로 자막 추가</button>
+      </div>
+
+      <div class="strip" id="clipStrip"><span class="empty-note">아직 클립이 없어요</span></div>
+
+      <div class="card hidden" id="clipProps">
+        <div class="card-head">
+          <b id="cpName">클립</b>
+          <span class="dim" id="cpLen">0.0초</span>
+          <button class="mini danger" id="cpDel">삭제</button>
+        </div>
+        <div class="lab">배속</div>
+        <div class="chips" id="cpSpeed"></div>
+        <div class="lab">앞·뒤 다듬기</div>
+        <div class="trim">
+          <button class="mini" data-trim="in-">앞 −</button>
+          <span id="cpIn">0.0</span>
+          <button class="mini" data-trim="in+">앞 ＋</button>
+          <button class="mini" data-trim="out-">뒤 −</button>
+          <span id="cpOut">0.0</span>
+          <button class="mini" data-trim="out+">뒤 ＋</button>
+        </div>
+        <div class="btn-row tight">
+          <button class="mini" id="cpLeft">◀ 순서</button>
+          <button class="mini" id="cpRight">순서 ▶</button>
+          <button class="mini" id="cpAudio">원본 소리 <b>켜짐</b></button>
+        </div>
+      </div>
+
+      <div class="card hidden" id="subProps">
+        <div class="card-head">
+          <b>자막 고치기</b>
+          <span class="dim" id="spTime">0.0–0.0초</span>
+          <button class="mini danger" id="spDel">삭제</button>
+        </div>
+        <textarea id="spText" rows="2" placeholder="자막을 입력하세요"></textarea>
+        <div class="trim">
+          <button class="mini" data-subtime="start-">시작 −</button>
+          <span id="spStart">0.0</span>
+          <button class="mini" data-subtime="start+">시작 ＋</button>
+          <button class="mini" data-subtime="end-">끝 −</button>
+          <span id="spEnd">0.0</span>
+          <button class="mini" data-subtime="end+">끝 ＋</button>
+        </div>
+      </div>
+
+      <div class="sub-list" id="subList"></div>
+    </div>
+
+    <!-- 스티커 -->
+    <div class="pane" data-pane="sticker">
+      <div class="btn-row">
+        <label class="solid-btn">＋ 스티커 이미지
+          <input type="file" id="stickerInput" accept="image/*" multiple>
+        </label>
+        <span class="hint">PNG·JPG · 크기·회전·노출 시간 조절</span>
+      </div>
+      <div class="sticker-grid" id="stickerGrid"></div>
+      <div class="card hidden" id="stickerProps">
+        <div class="card-head">
+          <b id="stName">스티커</b>
+          <button class="mini danger" id="stDel">삭제</button>
+        </div>
+        <div class="lab">크기 <span class="dim" id="stSizeV"></span></div>
+        <input type="range" id="stSize" min="5" max="70" step="1">
+        <div class="lab">회전 <span class="dim" id="stRotV"></span></div>
+        <input type="range" id="stRot" min="-180" max="180" step="1">
+        <div class="lab">보이는 시간</div>
+        <div class="trim">
+          <button class="mini" data-sttime="start-">시작 −</button>
+          <span id="stStart">0.0</span>
+          <button class="mini" data-sttime="start+">시작 ＋</button>
+          <button class="mini" data-sttime="end-">끝 −</button>
+          <span id="stEnd">0.0</span>
+          <button class="mini" data-sttime="end+">끝 ＋</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 폰트 · 디자인 -->
+    <div class="pane" data-pane="font">
+      <div class="btn-row">
+        <label class="ghost-btn">＋ 내 폰트 추가
+          <input type="file" id="fontInput" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2">
+        </label>
+        <span class="hint" id="fontTarget">새 자막 기본 스타일</span>
+      </div>
+      <div class="font-grid" id="fontGrid"></div>
+
+      <div class="lab">오또 자막 레시피</div>
+      <div class="preset-row" id="presetRow"></div>
+
+      <div class="lab">크기 <span class="dim" id="sizeV"></span></div>
+      <input type="range" id="sizeRange" min="24" max="140" step="1">
+
+      <div class="lab">색 · 획 · 박스</div>
+      <div class="swatches" id="colorRow"></div>
+      <div class="chips" id="weightRow"></div>
+      <div class="opt-row">
+        <button class="opt" data-opt="stroke">이중획 (테두리)</button>
+        <button class="opt" data-opt="glow">글로우</button>
+        <button class="opt" data-opt="box">박스 배경</button>
+      </div>
+      <div class="opt-row hidden" id="strokeRow">
+        <span class="dim">테두리색</span><div class="swatches small" id="strokeColorRow"></div>
+      </div>
+      <div class="opt-row hidden" id="boxRow">
+        <span class="dim">박스색</span><div class="swatches small" id="boxColorRow"></div>
+        <span class="dim">모서리</span>
+        <button class="mini" data-radius="0">직각 0px</button>
+        <button class="mini" data-radius="14">둥글게</button>
+      </div>
+
+      <div class="btn-row">
+        <button class="ghost-btn" id="applyAllBtn">현재 스타일 일괄 적용</button>
+        <button class="ghost-btn" id="saveStyleBtn">내 스타일로 저장</button>
+      </div>
+      <div class="chips" id="styleTemplates"></div>
+    </div>
+
+    <!-- 미디어 · BGM -->
+    <div class="pane" data-pane="media">
+      <div class="lab">기본 효과음 <span class="hint">탭하면 재생 위치에 추가돼요</span></div>
+      <div class="sfx-grid" id="sfxGrid"></div>
+
+      <div class="btn-row">
+        <label class="solid-btn">＋ BGM·효과음 파일
+          <input type="file" id="audioInput" accept="audio/*,.mp3,.wav,.m4a,.aac">
+        </label>
+        <span class="hint">.mp3 · .wav</span>
+      </div>
+      <div class="audio-list" id="audioList"></div>
+      <div class="card hidden" id="audioProps">
+        <div class="card-head">
+          <b id="auName">소리</b>
+          <button class="mini" id="auPreview">▶ 미리듣기</button>
+          <button class="mini danger" id="auDel">삭제</button>
+        </div>
+        <div class="lab">볼륨 <span class="dim" id="auVolV"></span></div>
+        <input type="range" id="auVol" min="0" max="100" step="1">
+        <div class="lab">시작 위치 (초)</div>
+        <input type="range" id="auStart" min="0" max="60" step="0.1">
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 시트 -->
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="menuSheet">
+  <div class="sheet-grab"></div>
+  <h3>프로젝트</h3>
+  <button class="sheet-item" id="backupSave">⬇︎ 프로젝트 백업 저장 (.json)</button>
+  <button class="sheet-item" id="backupLoad">⬆︎ 백업 불러오기 (.json)
+    <input type="file" id="backupInput" accept="application/json,.json">
+  </button>
+  <button class="sheet-item" id="helpItem">❓ 사용법 보기</button>
+  <button class="sheet-item danger" id="resetItem">🧹 프로젝트 비우기</button>
+  <p class="sheet-note">영상·사진 파일은 아이폰 안에서만 다뤄지고 서버로 올라가지 않아요.</p>
+</div>
+
+<div class="sheet" id="helpSheet">
+  <div class="sheet-grab"></div>
+  <h3>이렇게 써요</h3>
+  <ol class="help-list">
+    <li><b>사진첩·영상</b>으로 클립을 올리면 바로 첫 장면이 보여요.</li>
+    <li>위 9:16 화면에서 <b>자막·스티커를 손가락으로 끌어</b> 위치를 옮겨요.</li>
+    <li>타임라인의 자막 블록을 끌면 타이밍, 양 끝을 끌면 길이가 바뀌어요.</li>
+    <li><b>✏️ 드래그로 자막 추가</b>를 켜고 자막 트랙 빈 곳을 끌면 새 자막이 생겨요.</li>
+    <li>재생 위치에서 <b>✂️ 분할</b>, 클립을 고르면 배속·다듬기·순서를 바꿀 수 있어요.</li>
+    <li><b>폰트·디자인</b>에서 레시피를 고르고 <b>일괄 적용</b>하면 모든 자막에 한 번에 들어가요.</li>
+    <li><b>MP4 저장</b>을 누르면 BGM·효과음까지 합쳐 저장돼요. 아이폰은 '파일' 앱에 저장되고, 공유 → 사진 앱 저장으로 사진첩에 넣을 수 있어요.</li>
+  </ol>
+  <button class="solid-btn wide" id="helpClose">알겠어요</button>
+</div>
+
+<div class="sheet" id="exportSheet">
+  <div class="sheet-grab"></div>
+  <h3 id="expTitle">영상을 만드는 중…</h3>
+  <div class="progress"><div id="expBar"></div></div>
+  <p class="sheet-note" id="expNote">화면을 켜 둔 채로 잠시만 기다려 주세요.</p>
+  <button class="ghost-btn wide" id="expCancel">취소</button>
+  <div id="expDone" class="hidden">
+    <a class="solid-btn wide" id="expDownload" download>⬇︎ 다시 저장</a>
+    <button class="ghost-btn wide" id="expClose">닫기</button>
+    <p class="sheet-note">아이폰: '파일' 앱 → 공유 → '사진 앱에 저장'</p>
+  </div>
+</div>
+
+<div class="sheet tall" id="scriptSheet">
+  <div class="sheet-grab"></div>
+  <h3>📋 대본 한 번에 넣기</h3>
+  <p class="sheet-note left">시간을 적으면 그 구간에, 안 적으면 한 줄에 3초씩 차례로 들어가요.</p>
+  <textarea id="scriptText" rows="8" placeholder="0:00-0:03 첫 번째 자막&#10;0:03-0:06 두 번째 자막&#10;&#10;또는 그냥 줄마다&#10;자막을 한 줄씩 붙여넣어도 돼요"></textarea>
+  <div class="btn-row">
+    <button class="ghost-btn" id="scriptSample">예시 채워보기</button>
+    <span class="hint" id="scriptCount">0줄</span>
+  </div>
+  <button class="solid-btn wide" id="scriptApply">자막 만들기</button>
+</div>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="videoInput2" accept="video/*,image/*" multiple class="hidden">
+
+<script src="app.js"></script>
+</body>
+</html>
