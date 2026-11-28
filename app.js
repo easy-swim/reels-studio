@@ -50,6 +50,24 @@ const S = {
 
 const FONTS = [
   { id: 'pretendard', label: '프리텐다드', css: '"Pretendard Variable", Pretendard, sans-serif' },
+  /* 눈누 인기 릴스 폰트 */
+  { id: 'aggro', label: '어그로체', css: '"SBAggro", sans-serif' },
+  { id: 'jalnan', label: '여기어때 잘난체', css: '"Jalnan", sans-serif' },
+  { id: 'bagel', label: '베이글팻원', css: '"Bagel Fat One", cursive' },
+  { id: 'surround', label: '카페24 써라운드', css: '"Cafe24Ssurround", sans-serif' },
+  { id: 'euljiro', label: '배민 을지로체', css: '"BMEuljiro", sans-serif' },
+  { id: 'coredream', label: '에스코어드림', css: '"SCoreDream", sans-serif' },
+  { id: 'nexonlv2', label: '넥슨 Lv2 고딕', css: '"NEXONLv2", sans-serif' },
+  { id: 'moirai', label: '모이라이원', css: '"Moirai One", cursive' },
+  { id: 'gasoek', label: '가석원', css: '"Gasoek One", sans-serif' },
+  { id: 'binggrae', label: '빙그레체', css: '"Binggrae", sans-serif' },
+  { id: 'choco', label: '가나초콜릿체', css: '"Ghanachoco", sans-serif' },
+  { id: 'kotra', label: '코트라희망체', css: '"KOTRAHOPE", sans-serif' },
+  { id: 'gangwon', label: '강원교육모두', css: '"GangwonEdu", sans-serif' },
+  { id: 'mapo', label: '마포꽃섬', css: '"MapoFlowerIsland", cursive' },
+  { id: 'gyeonggi', label: '경기천년제목', css: '"GyeonggiTitle", sans-serif' },
+  { id: 'brush', label: '나눔 붓글씨', css: '"Nanum Brush Script", cursive' },
+  /* 구글 폰트 */
   { id: 'noto', label: '노토 산스', css: '"Noto Sans KR", sans-serif' },
   { id: 'black', label: '블랙 한산스', css: '"Black Han Sans", sans-serif' },
   { id: 'dohyeon', label: '도현체', css: '"Do Hyeon", sans-serif' },
@@ -82,6 +100,32 @@ const STROKE_PAL = ['#1E1B2E', '#FFFFFF', '#6C5CE7', '#0C3B44', '#C0392B'];
 const BOX_PAL = ['#2B2A3D', '#8E7CFF', '#2FB6C9', '#FFFFFF', '#FFE066', '#FFC9DC'];
 
 const BUILTIN_STICKERS = ['⭐️', '❤️', '✨', '💫', '🌊', '🐬', '🏊‍♀️', '💦', '🔥', '😎', '🐶', '🍀', '🎵', '💬', '👏'];
+
+/* 자체 제작 SVG 스티커 20종 — 외부 파일·저작권 걱정 없이 바로 얹고 MP4에 구워져요 */
+const SVG_STICKERS = [
+  { id: 'goggles', label: '수경', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path d="M72 192L34 158M440 192l38-34" stroke="#2B2A3D" stroke-width="20" stroke-linecap="round"/><rect x="56" y="176" width="172" height="128" rx="52" fill="#2FB6C9" stroke="#2B2A3D" stroke-width="20"/><rect x="284" y="176" width="172" height="128" rx="52" fill="#2FB6C9" stroke="#2B2A3D" stroke-width="20"/><rect x="220" y="216" width="72" height="34" rx="17" fill="#2B2A3D"/><path d="M96 208l56 54M324 208l56 54" stroke="#fff" stroke-opacity=".6" stroke-width="16" stroke-linecap="round"/></svg>` },
+  { id: 'cap', label: '수모', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path d="M104 330c0-84 68-152 152-152s152 68 152 152z" fill="#FFC9DC" stroke="#2B2A3D" stroke-width="20" stroke-linejoin="round"/><path d="M104 330h304" stroke="#2B2A3D" stroke-width="20" stroke-linecap="round"/><path d="M156 214c16-30 46-50 80-54" stroke="#fff" stroke-opacity=".75" stroke-width="18" stroke-linecap="round"/></svg>` },
+  { id: 'palm', label: '야자수', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path d="M258 464c-14-98 0-180 26-242" stroke="#2B2A3D" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M288 214c26-58 86-80 150-58-46 14-94 48-150 58z" fill="#34C77B" stroke="#2B2A3D" stroke-width="14" stroke-linejoin="round"/><path d="M288 214c68-24 134-4 172 54-58-26-118-38-172-54z" fill="#34C77B" stroke="#2B2A3D" stroke-width="14" stroke-linejoin="round"/><path d="M288 214c-60-42-122-38-174 6 58-10 116 0 174-6z" fill="#34C77B" stroke="#2B2A3D" stroke-width="14" stroke-linejoin="round"/><path d="M288 214c-22-66-4-120 46-154-16 54-26 106-46 154z" fill="#34C77B" stroke="#2B2A3D" stroke-width="14" stroke-linejoin="round"/><circle cx="302" cy="240" r="18" fill="#FFD166" stroke="#2B2A3D" stroke-width="10"/></svg>` },
+  { id: 'wave', label: '파도', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><circle cx="256" cy="256" r="198" fill="#2FB6C9"/><path d="M76 226c34-34 68-34 102 0s68 34 102 0 68-34 102 0 40 34 52 22M76 318c34-34 68-34 102 0s68 34 102 0 68-34 102 0 40 34 52 22" fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round"/></svg>` },
+  { id: 'sunglass', label: '선글라스', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path d="M56 210L18 178M456 210l38-32" stroke="#2B2A3D" stroke-width="22" stroke-linecap="round"/><rect x="52" y="186" width="176" height="122" rx="46" fill="#2B2A3D"/><rect x="284" y="186" width="176" height="122" rx="46" fill="#2B2A3D"/><rect x="228" y="222" width="56" height="26" rx="13" fill="#2B2A3D"/><path d="M84 216l58 56M316 216l58 56" stroke="#fff" stroke-opacity=".45" stroke-width="16" stroke-linecap="round"/></svg>` },
+  { id: 'plane', label: '비행기', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path d="M52 252L462 118 316 428 250 296z" fill="#FFF6EA" stroke="#2B2A3D" stroke-width="20" stroke-linejoin="round"/><path d="M250 296l-4 96 58-76z" fill="#8E7CFF" stroke="#2B2A3D" stroke-width="16" stroke-linejoin="round"/><path d="M250 296L462 118" stroke="#2B2A3D" stroke-width="16" stroke-linecap="round"/></svg>` },
+  { id: 'passport', label: '여권', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect x="140" y="86" width="232" height="340" rx="30" fill="#8E7CFF" stroke="#2B2A3D" stroke-width="20"/><circle cx="256" cy="214" r="58" fill="none" stroke="#FFF6EA" stroke-width="15"/><path d="M198 214h116M256 156v116" stroke="#FFF6EA" stroke-width="9" opacity=".75"/><circle cx="256" cy="214" r="16" fill="#FFF6EA"/><path d="M198 330h116" stroke="#FFF6EA" stroke-width="18" stroke-linecap="round"/></svg>` },
+  { id: 'cocktail', label: '칵테일', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path d="M126 152h260L256 312z" fill="#FFC9DC" stroke="#2B2A3D" stroke-width="20" stroke-linejoin="round"/><path d="M256 312v130M186 446h140" stroke="#2B2A3D" stroke-width="22" stroke-linecap="round"/><circle cx="334" cy="130" r="30" fill="#FFD166" stroke="#2B2A3D" stroke-width="15"/><path d="M306 152l-44 62" stroke="#2B2A3D" stroke-width="14" stroke-linecap="round"/></svg>` },
+  { id: 'star', label: '별', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path d="M256 58l48 132 138 5-108 87 37 133-115-77-115 77 37-133-108-87 138-5z" fill="#FFD166" stroke="#2B2A3D" stroke-width="20" stroke-linejoin="round"/></svg>` },
+  { id: 'sparkle', label: '반짝이', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path d="M226 70c14 60 34 80 94 94-60 14-80 34-94 94-14-60-34-80-94-94 60-14 80-34 94-94z" fill="#8E7CFF"/><path d="M372 232c9 38 22 51 60 60-38 9-51 22-60 60-9-38-22-51-60-60 38-9 51-22 60-60z" fill="#FFC9DC"/><path d="M172 330c7 30 17 40 47 47-30 7-40 17-47 47-7-30-17-40-47-47 40-7 40-17 47-47z" fill="#2FB6C9"/></svg>` },
+  { id: 'arrow', label: '화살표', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path d="M70 372C112 226 246 148 400 176" fill="none" stroke="#8E7CFF" stroke-width="34" stroke-linecap="round"/><path d="M404 176l-84-62 14 124z" fill="#8E7CFF" stroke="#8E7CFF" stroke-width="10" stroke-linejoin="round"/></svg>` },
+  { id: 'bubble', label: '말풍선', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect x="64" y="104" width="384" height="238" rx="54" fill="#FFF6EA" stroke="#2B2A3D" stroke-width="22"/><path d="M176 332l-14 104 106-104z" fill="#FFF6EA" stroke="#2B2A3D" stroke-width="22" stroke-linejoin="round"/><path d="M182 344h84" stroke="#FFF6EA" stroke-width="26"/><path d="M150 186h212M150 244h150" stroke="#C9BBFF" stroke-width="20" stroke-linecap="round"/></svg>` },
+  { id: 'marker', label: '형광펜', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path d="M46 300c96-52 214-70 420-46l-8 106c-206-22-316-6-412 42z" fill="#FFE066"/><path d="M46 300c96-52 214-70 420-46" fill="none" stroke="#F2C63C" stroke-width="10"/></svg>` },
+  { id: 'check', label: '체크', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><circle cx="256" cy="256" r="196" fill="#4ADE80"/><path d="M146 266l74 78 146-172" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+  { id: 'b100', label: '100%', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect x="40" y="166" width="432" height="180" rx="90" fill="#2B2A3D"/><text x="256" y="294" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="112" font-weight="900" fill="#FFD166">100%</text></svg>` },
+  { id: 'tip', label: '꿀팁', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect x="54" y="182" width="404" height="148" rx="74" fill="#8E7CFF"/><text x="256" y="292" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="104" font-weight="900" fill="#FFFFFF">꿀팁</text><path d="M430 120c6 24 14 32 38 38-24 6-32 14-38 38-6-24-14-32-38-38 24-6 32-14 38-38z" fill="#FFD166"/></svg>` },
+  { id: 'pick', label: '강추', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect x="46" y="184" width="420" height="146" rx="73" fill="#FF6B6B"/><text x="256" y="292" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="102" font-weight="900" fill="#FFFFFF">강추!</text></svg>` },
+  { id: 'maldives', label: '몰디브', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect x="36" y="168" width="440" height="176" rx="88" fill="#2FB6C9"/><text x="256" y="258" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="92" font-weight="900" fill="#FFFFFF">몰디브</text><path d="M118 300c26-20 52-20 78 0s52 20 78 0 52-20 78 0" fill="none" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="14" stroke-linecap="round"/></svg>` },
+  { id: 'swim', label: '수영', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect x="58" y="180" width="396" height="152" rx="76" fill="#FFF6EA" stroke="#2B2A3D" stroke-width="18"/><text x="256" y="288" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="104" font-weight="900" fill="#2B2A3D">수영</text></svg>` },
+  { id: 'easy', label: '이지', svg: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><circle cx="256" cy="268" r="176" fill="#FFFFFF" stroke="#8E7CFF" stroke-width="30"/><circle cx="196" cy="244" r="20" fill="#4A4560"/><circle cx="316" cy="244" r="20" fill="#4A4560"/><path d="M212 316q44 32 88 0" stroke="#4A4560" stroke-width="18" fill="none" stroke-linecap="round"/><ellipse cx="142" cy="300" rx="30" ry="20" fill="#FFC9DC"/><ellipse cx="370" cy="300" rx="30" ry="20" fill="#FFC9DC"/></svg>` }
+];
+
+function svgDataUri(svg) { return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }
 const EASY_ICON = 'data:image/svg+xml;utf8,' + encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="21" r="14" fill="#fff" stroke="#8E7CFF" stroke-width="3"/><circle cx="15" cy="19" r="1.9" fill="#4A4560"/><circle cx="25" cy="19" r="1.9" fill="#4A4560"/><path d="M16.5 25 Q20 27.5 23.5 25" stroke="#4A4560" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="10.8" cy="23.5" rx="2.4" ry="1.6" fill="#FFC9DC"/><ellipse cx="29.2" cy="23.5" rx="2.4" ry="1.6" fill="#FFC9DC"/></svg>`);
 
@@ -99,8 +143,24 @@ let pvW = 200, pvH = 356;
 let AC = null, master = null, exportDest = null, exportGain = null;
 const SFX = {};
 const SFX_LIST = [
-  ['pop', '뿅', 'pop'], ['whoosh', '쉭', 'whoosh'], ['dingdong', '딩동', 'dingdong'], ['tada', '짠', 'tada'],
-  ['beep', '삐', 'beep'], ['boom', '두둥', 'boom'], ['tick', '틱', 'tick'], ['thud', '쿵', 'thud']
+  { id: 'pop', label: '뿅', dur: 0.2 },
+  { id: 'whoosh', label: '쉭', dur: 0.5 },
+  { id: 'dingdong', label: '딩동', dur: 0.9 },
+  { id: 'tada', label: '짠', dur: 1.1 },
+  { id: 'beep', label: '삐', dur: 0.42 },
+  { id: 'boom', label: '두둥', dur: 1.0 },
+  { id: 'tick', label: '틱', dur: 0.1 },
+  { id: 'thud', label: '쿵', dur: 0.42 },
+  { id: 'camera', label: '찰칵', dur: 0.18 },
+  { id: 'splash', label: '퐁당', dur: 0.75 },
+  { id: 'drop', label: '물방울', dur: 0.3 },
+  { id: 'sparkle', label: '반짝', dur: 0.55 },
+  { id: 'type', label: '타자', dur: 0.5 },
+  { id: 'whistle', label: '휘파람', dur: 0.8 },
+  { id: 'bell', label: '알림벨', dur: 1.0 },
+  { id: 'clap', label: '박수', dur: 0.75 },
+  { id: 'levelup', label: '레벨업', dur: 1.0 },
+  { id: 'drumroll', label: '드럼롤', dur: 1.4 }
 ];
 
 function ensureAudio() {
@@ -165,6 +225,79 @@ function renderSfx(kind, sr, dur) {
       ph += 2 * Math.PI * f / sr;
       lp += 0.05 * (noise() - lp);
       v = Math.sin(ph) * Math.exp(-t * 8) * 0.9 + lp * Math.exp(-t * 16) * 1.2;
+    } else if (kind === 'camera') {
+      // 찰칵 — 짧은 셔터 클릭 두 번 + 금속성 톤
+      lp += 0.55 * (noise() - lp);
+      const hit = (t < 0.008 || (t > 0.055 && t < 0.063)) ? 1 : 0;
+      v = (hit ? (noise() * 0.42 + lp * 0.7) * 0.95 : 0) + Math.sin(2 * Math.PI * 1750 * t) * Math.exp(-t * 110) * 0.22;
+    } else if (kind === 'splash') {
+      // 퐁당 — 물이 퍼지는 소리
+      const env = Math.exp(-t * 5.2) * (1 - Math.exp(-t * 300));
+      lp += (0.055 + 0.26 * Math.exp(-t * 5)) * (noise() - lp);
+      const f = 62 + 190 * Math.exp(-t * 3.2);
+      ph += 2 * Math.PI * f / sr;
+      v = lp * 2.15 * env + Math.sin(ph) * Math.exp(-t * 6.5) * 0.34;
+    } else if (kind === 'drop') {
+      // 물방울 — 위로 솟는 짧은 톤
+      const f = 430 + 1500 * (1 - Math.exp(-t * 13));
+      ph += 2 * Math.PI * f / sr;
+      v = Math.sin(ph) * Math.exp(-t * 17) * (1 - Math.exp(-t * 420)) * 0.8;
+    } else if (kind === 'sparkle') {
+      // 반짝 — 높은 종소리 아르페지오
+      const notes = [2093, 2637, 3136, 4186];
+      notes.forEach((f, k) => {
+        const st = k * 0.055;
+        if (t >= st) {
+          const u = t - st;
+          v += Math.sin(2 * Math.PI * f * u) * Math.exp(-u * 11) * 0.17;
+        }
+      });
+    } else if (kind === 'type') {
+      // 타자 — 빠른 키보드 클릭
+      const gap = 0.072, idx = Math.floor(t / gap), u = t - idx * gap;
+      if (idx < 6) { lp += 0.72 * (noise() - lp); v = (noise() * 0.4 + lp * 0.55) * Math.exp(-u * 240) * 0.9; }
+    } else if (kind === 'whistle') {
+      // 휘파람 — 살짝 비브라토
+      const f = 900 + 760 * Math.min(1, t / 0.24) + 42 * Math.sin(2 * Math.PI * 7 * t);
+      ph += 2 * Math.PI * f / sr;
+      const env = Math.min(1, t / 0.05) * clamp(1 - (t - 0.5) / 0.3, 0, 1);
+      v = (Math.sin(ph) * 0.34 + Math.sin(2 * ph) * 0.07) * env;
+    } else if (kind === 'bell') {
+      // 알림벨 — 두 음 + 긴 여운
+      v = (Math.sin(2 * Math.PI * 880 * t) * 0.46 + Math.sin(2 * Math.PI * 1320 * t) * 0.22 + Math.sin(2 * Math.PI * 2640 * t) * 0.08);
+      v *= Math.exp(-t * 3.4) * (1 - Math.exp(-t * 700));
+      if (t > 0.28) {
+        const u = t - 0.28;
+        v += (Math.sin(2 * Math.PI * 1046.5 * u) * 0.4 + Math.sin(2 * Math.PI * 1568 * u) * 0.16) * Math.exp(-u * 3.8);
+      }
+    } else if (kind === 'clap') {
+      // 박수 — 여러 사람 손뼉
+      const hits = [0, 0.11, 0.22, 0.31, 0.4, 0.47];
+      hits.forEach((h, k) => {
+        if (t >= h) {
+          const u = t - h;
+          lp += 0.32 * (noise() - lp);
+          v += (noise() * 0.3 + lp * 0.85) * Math.exp(-u * 60) * (k === hits.length - 1 ? 1.15 : 0.8);
+        }
+      });
+    } else if (kind === 'levelup') {
+      // 레벨업 — 올라가는 5음
+      const notes = [523.25, 587.33, 659.25, 783.99, 1046.5];
+      notes.forEach((f, k) => {
+        const st = k * 0.082;
+        if (t >= st) {
+          const u = t - st;
+          v += (Math.sin(2 * Math.PI * f * u) * 0.46 + Math.sin(4 * Math.PI * f * u) * 0.14) * Math.exp(-u * 5.6) * 0.34;
+        }
+      });
+    } else if (kind === 'drumroll') {
+      // 드럼롤 — 점점 빨라지는 드럼
+      const rate = 20 + 62 * Math.min(1, t / dur);
+      const idx = Math.floor(t * rate), u = t - idx / rate;
+      const f = 88 + 70 * Math.exp(-u * 26);
+      lp += 0.42 * (noise() - lp);
+      const accent = (idx % 4 === 0) ? 1.25 : 0.85;
+      v = (Math.sin(2 * Math.PI * f * u) * 0.3 + lp * 0.85) * Math.exp(-u * rate * 2.4) * 0.6 * accent;
     }
     d[i] = clamp(v, -1, 1);
   }
@@ -173,7 +306,7 @@ function renderSfx(kind, sr, dur) {
 
 function buildSfx() {
   const sr = AC.sampleRate;
-  SFX_LIST.forEach(([id]) => { SFX[id] = renderSfx(id, sr, id === 'whoosh' ? 0.5 : id === 'tada' ? 1.1 : id === 'boom' ? 1.0 : id === 'tick' ? 0.1 : id === 'dingdong' ? 0.9 : id === 'beep' ? 0.42 : id === 'thud' ? 0.42 : 0.2); });
+  SFX_LIST.forEach(({ id, dur }) => { SFX[id] = renderSfx(id, sr, dur); });
 }
 
 function playBuffer(buf, vol = 1) {
@@ -527,7 +660,7 @@ function drawSticker(ctx, W, H, st) {
   ctx.rotate((st.rot || 0) * Math.PI / 180);
   if (st.kind === 'image' && st.img) {
     try { ctx.drawImage(st.img, -size / 2, -size / 2, size, size); } catch (e) {}
-  } else if (st.kind === 'easy') {
+  } else if (st.kind === 'easy' || st.kind === 'svg') {
     if (st.img) { try { ctx.drawImage(st.img, -size / 2, -size / 2, size, size); } catch (e) {} }
   } else {
     ctx.font = `${size}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
@@ -612,7 +745,7 @@ function paintStickerEl(s) {
   const inner = el.firstChild;
   inner.innerHTML = '';
   inner.className = 'glyph';
-  if (s.kind === 'image' || s.kind === 'easy') {
+  if (s.kind === 'image' || s.kind === 'easy' || s.kind === 'svg') {
     const img = document.createElement('img');
     img.src = s.url || EASY_ICON;
     img.style.width = (s.size * k) + 'px';
@@ -786,13 +919,34 @@ function addStickerImage(file) {
   img.src = url;
 }
 
+/* 자체 제작 SVG 스티커 — 데이터 URI라 서버·저작권 걱정 없이 캔버스에 바로 그려져요 */
+function addSvgSticker(def) {
+  if (!def) return;
+  const url = svgDataUri(def.svg);
+  const img = new Image();
+  const dur = timelineDur();
+  let start = clamp(S.playhead, 0, dur);
+  let end = Math.min(dur, start + 3);
+  if (end - start < 0.6) { start = 0; end = Math.min(dur, 3); }
+  const st = { id: uid(), kind: 'svg', svgId: def.id, name: def.label, url, img, x: 0.5, y: 0.42, size: 240, rot: 0, start, end };
+  img.onload = () => {
+    const el = ovEls.get(st.id);
+    if (el) paintStickerEl(st);
+    renderFrame();
+  };
+  img.src = url;
+  S.stickers.push(st);
+  selectItem('sticker', st.id);
+  toast(def.label + ' 스티커를 넣었어요');
+}
+
 /* ---------------- 소리 ---------------- */
 function addSfx(id) {
   const buf = SFX[id]; if (!buf) { ensureAudio(); }
   const ac = ensureAudio();
   const b = SFX[id];
   if (!b) return;
-  const item = { id: uid(), kind: 'sfx', sfx: id, name: (SFX_LIST.find(s => s[0] === id) || [])[1] || id, buffer: b, start: clamp(S.playhead, 0, timelineDur()), vol: 0.85 };
+  const item = { id: uid(), kind: 'sfx', sfx: id, name: (SFX_LIST.find(s => s.id === id) || {}).label || id, buffer: b, start: clamp(S.playhead, 0, timelineDur()), vol: 0.85 };
   S.audios.push(item);
   playBuffer(b, item.vol);
   selectItem('audio', item.id);
@@ -1018,24 +1172,32 @@ function seekTo(t) {
 /* ---------------- MP4 저장 ---------------- */
 const EX = { busy: false, cancel: false, nodes: [] };
 
-function isSafariUA() {
-  const ua = navigator.userAgent || '';
+function isSafariUA(ua) {
+  ua = ua || navigator.userAgent || '';
   return /Safari/.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|SamsungBrowser/.test(ua);
 }
-function mimeCandidates() {
+/* 아이폰·아이패드(아이패드OS는 Macintosh로 보임) 판별 */
+function isIOS(ua) {
+  ua = ua || navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/.test(ua)) return true;
+  return /Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+}
+/* 아이폰·사파리는 인앱 브라우저(WKWebView)·iOS 크롬(CriOS)까지 무조건 MP4 후보를 먼저 */
+function mimeCandidates(ua) {
   if (!window.MediaRecorder) return [];
   const mp4 = [
-    'video/mp4',
     'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
-    'video/mp4;codecs=avc1.42E01E'
+    'video/mp4;codecs=avc1.42E01E',
+    'video/mp4'
   ];
   const webm = [
     'video/webm;codecs=vp9,opus',
     'video/webm;codecs=vp8,opus',
     'video/webm'
   ];
-  // 아이폰 사파리 = MP4(H.264/AAC), 그 외 크롬류 = WebM (MP4에 VP9로 담기는 것 방지)
-  const list = isSafariUA() ? [...mp4, ...webm] : [...webm, ...mp4];
+  // iOS(사파리·WKWebView·크롬) = MP4(H.264/AAC)가 먼저, 그 외 크롬류 = WebM 먼저 (MP4에 VP9로 담기는 것 방지)
+  const preferMp4 = isIOS(ua) || isSafariUA(ua);
+  const list = preferMp4 ? [...mp4, ...webm] : [...webm, ...mp4];
   const out = [];
   for (const m of list) {
     try { if (MediaRecorder.isTypeSupported(m)) out.push(m); } catch (e) {}
@@ -1146,7 +1308,10 @@ async function exportVideo() {
   $('#expDone').classList.add('hidden');
   $('#expCancel').classList.remove('hidden');
 
-  try { await Promise.all(FONTS.map(f => document.fonts.load(`800 40px ${f.css}`).catch(() => {}))); } catch (e) {}
+  try {
+    const usedFonts = new Set([S.style.font, ...S.subs.map(s => s.style.font)]);
+    await Promise.all([...usedFonts].map(css => document.fonts.load(`800 40px ${css}`).catch(() => {})));
+  } catch (e) {}
 
   let blob = null, used = '', lastErr = '', tries = 0;
   const maxTries = cands.length;
@@ -1180,12 +1345,51 @@ async function exportVideo() {
   const url = URL.createObjectURL(blob);
   const a = $('#expDownload');
   a.href = url; a.download = name; a.textContent = '⬇︎ ' + name + ' (' + (blob.size / 1048576).toFixed(1) + 'MB)';
+  lastExportFile = makeFile(blob, name, type);
+  const canShare = canShareFile(lastExportFile);
+  $('#expShare').classList.toggle('hidden', !canShare);
   $('#expTitle').textContent = '저장 준비 완료!';
-  $('#expNote').textContent = type === 'video/mp4' ? 'MP4로 만들었어요. (iPhone은 파일 앱 → 공유 → 사진 앱 저장)' : '이 브라우저는 WebM으로 저장돼요.';
+  $('#expNote').textContent = type === 'video/mp4'
+    ? 'MP4로 만들었어요. ' + (canShare ? '📤 버튼을 누르면 사진 앱에 바로 저장할 수 있어요.' : "'파일' 앱 → 공유 → 사진 앱 저장")
+    : '이 브라우저는 WebM으로 저장돼요. (아이폰 사파리에서 열면 MP4로 저장돼요)';
   $('#expDone').classList.remove('hidden');
   $('#expCancel').classList.add('hidden');
-  try { a.click(); } catch (e) {}
-  toast('영상을 저장했어요');
+  // 공유 저장이 되는 아이폰에서는 자동 다운로드 대신 공유 버튼으로 유도(사진 앱에 바로 넣기)
+  if (!(canShare && isIOS())) { try { a.click(); } catch (e) {} }
+  toast(type === 'video/mp4' ? 'MP4로 저장했어요' : '영상을 저장했어요');
+}
+
+/* ---------------- 사진 앱·공유로 저장 (아이폰) ---------------- */
+let lastExportFile = null;
+
+function makeFile(blob, name, type) {
+  try { return new File([blob], name, { type: type || blob.type || 'video/mp4' }); }
+  catch (e) {
+    const f = blob;
+    try { f.name = name; } catch (_) {}
+    return f;
+  }
+}
+
+function canShareFile(file) {
+  try {
+    if (!navigator.share || !navigator.canShare) return false;
+    if (file) return !!navigator.canShare({ files: [file] });
+    const probe = new File(['x'], 'probe.mp4', { type: 'video/mp4' });
+    return !!navigator.canShare({ files: [probe] });
+  } catch (e) { return false; }
+}
+
+async function shareExport() {
+  if (!lastExportFile) { toast('먼저 영상을 만들어 주세요'); return; }
+  if (!canShareFile(lastExportFile)) { toast("이 브라우저는 공유 저장을 지원하지 않아요. '파일로 다시 저장'을 눌러 주세요"); return; }
+  try {
+    await navigator.share({ files: [lastExportFile], title: '이지스윔 릴스' });
+    toast("공유 시트에서 '사진 앱에 저장'을 고르면 끝나요");
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+    toast("공유를 열지 못했어요. '파일로 다시 저장'을 눌러 주세요");
+  }
 }
 
 function cleanupExport() {
@@ -1294,6 +1498,25 @@ function deleteSub(id) {
 }
 
 function renderStickerPane() {
+  // 자체 제작 SVG 스티커
+  const sgrid = $('#svgStickerGrid');
+  if (sgrid && !sgrid.dataset.built) {
+    SVG_STICKERS.forEach(def => {
+      const b = document.createElement('button');
+      b.title = def.label;
+      const im = document.createElement('img');
+      im.src = svgDataUri(def.svg);
+      im.alt = def.label;
+      im.loading = 'lazy';
+      b.appendChild(im);
+      b.onclick = () => addSvgSticker(def);
+      sgrid.appendChild(b);
+    });
+    sgrid.dataset.built = '1';
+    const cnt = $('#svgCount');
+    if (cnt) cnt.textContent = SVG_STICKERS.length + '종';
+  }
+
   const grid = $('#stickerGrid');
   if (!grid.dataset.built) {
     const easy = document.createElement('button');
@@ -1322,7 +1545,7 @@ function renderStickerProps() {
   const box = $('#stickerProps'), st = selectedSticker();
   if (!st) { box.classList.add('hidden'); return; }
   box.classList.remove('hidden');
-  $('#stName').textContent = st.kind === 'emoji' ? ('스티커 ' + st.glyph) : '이미지 스티커';
+  $('#stName').textContent = st.kind === 'emoji' ? ('스티커 ' + st.glyph) : (st.name || '이미지 스티커');
   $('#stSize').value = st.size;
   $('#stSizeV').textContent = Math.round(st.size) + 'px';
   $('#stRot').value = st.rot || 0;
@@ -1469,7 +1692,7 @@ function loadTemplates() {
 function renderMediaPane() {
   const grid = $('#sfxGrid');
   if (!grid.dataset.built) {
-    SFX_LIST.forEach(([id, label]) => {
+    SFX_LIST.forEach(({ id, label }) => {
       const b = document.createElement('button');
       b.className = 'sfx';
       b.innerHTML = `<b>${label}</b><span>효과음</span><i>＋</i>`;
@@ -1577,7 +1800,7 @@ function serializeProject() {
     app: 'easy-swim-reels-studio', v: 1, savedAt: new Date().toISOString(),
     style: S.style,
     subs: S.subs,
-    stickers: S.stickers.map(s => ({ id: s.id, kind: s.kind, glyph: s.glyph, url: s.kind === 'easy' ? 'easy' : '', x: s.x, y: s.y, size: s.size, rot: s.rot, start: s.start, end: s.end })),
+    stickers: S.stickers.map(s => ({ id: s.id, kind: s.kind, glyph: s.glyph, svgId: s.svgId, name: s.name, url: s.kind === 'easy' ? 'easy' : '', x: s.x, y: s.y, size: s.size, rot: s.rot, start: s.start, end: s.end })),
     audios: S.audios.map(a => ({ name: a.name, kind: a.kind, sfx: a.sfx, start: a.start, vol: a.vol }))
   };
 }
@@ -1585,9 +1808,22 @@ function serializeProject() {
 function autosave() {
   try {
     const data = serializeProject();
-    data.stickers = data.stickers.filter(s => s.kind === 'emoji' || s.kind === 'easy');
+    data.stickers = data.stickers.filter(s => s.kind === 'emoji' || s.kind === 'easy' || s.kind === 'svg');
     localStorage.setItem('esw_project', JSON.stringify(data));
   } catch (e) {}
+}
+
+/* 저장된 스티커를 화면·캔버스에 다시 그릴 수 있는 형태로 되살림 */
+function rehydrateSticker(s) {
+  if (!s) return null;
+  if (s.kind === 'easy') return { ...s, url: EASY_ICON, img: Object.assign(new Image(), { src: EASY_ICON }) };
+  if (s.kind === 'svg') {
+    const def = SVG_STICKERS.find(d => d.id === s.svgId);
+    if (!def) return null;
+    const url = svgDataUri(def.svg);
+    return { ...s, svgId: def.id, name: s.name || def.label, url, img: Object.assign(new Image(), { src: url }) };
+  }
+  return s;
 }
 
 function loadSaved() {
@@ -1598,7 +1834,7 @@ function loadSaved() {
     if (!d || d.app !== 'easy-swim-reels-studio') return;
     if (d.style) S.style = { ...DEFAULT_STYLE, ...d.style };
     if (Array.isArray(d.subs)) S.subs = d.subs.map(s => ({ ...s, style: { ...DEFAULT_STYLE, ...(s.style || {}) } }));
-    if (Array.isArray(d.stickers)) S.stickers = d.stickers.filter(s => s.kind === 'emoji' || s.kind === 'easy').map(s => s.kind === 'easy' ? { ...s, img: Object.assign(new Image(), { src: EASY_ICON }), url: EASY_ICON } : s);
+    if (Array.isArray(d.stickers)) S.stickers = d.stickers.filter(s => s.kind === 'emoji' || s.kind === 'easy' || s.kind === 'svg').map(rehydrateSticker).filter(Boolean);
     S.audios = []; // 소리는 파일이라 다시 넣어야 함
   } catch (e) {}
 }
@@ -1820,9 +2056,7 @@ function bind() {
       if (!d || d.app !== 'easy-swim-reels-studio') throw 0;
       S.style = { ...DEFAULT_STYLE, ...(d.style || {}) };
       S.subs = (d.subs || []).map(s => ({ ...s, style: { ...DEFAULT_STYLE, ...(s.style || {}) } }));
-      S.stickers = (d.stickers || []).map(s => s.kind === 'easy'
-        ? { ...s, url: EASY_ICON, img: Object.assign(new Image(), { src: EASY_ICON }) }
-        : s);
+      S.stickers = (d.stickers || []).map(rehydrateSticker).filter(Boolean);
       closeSheets(); renderAll();
       toast('백업을 불러왔어요 (영상·소리는 다시 올려 주세요)');
     } catch (err) { toast('이 파일은 이지스윔 백업이 아니에요'); }
@@ -1840,6 +2074,7 @@ function bind() {
   };
 
   $('#expClose').onclick = closeSheets;
+  $('#expShare').onclick = shareExport;
   $('#expCancel').onclick = () => { EX.cancel = true; };
 
   // 탭
@@ -1900,15 +2135,21 @@ function init() {
   if (S.clips.length) hideEmpty();
   const mime = pickMime();
   if (!mime || !mime.includes('mp4')) $('#saveBtn').textContent = '영상 저장';
-  // 폰트 미리 로드
+  // 폰트는 지금 쓰는 것만 미리 내려받아요(모바일 데이터 절약)
   if (document.fonts && document.fonts.load) {
-    FONTS.forEach(f => document.fonts.load(`700 20px ${f.css}`).catch(() => {}));
+    const used = new Set([S.style.font, ...S.subs.map(s => s.style.font)]);
+    used.forEach(css => document.fonts.load(`700 20px ${css}`).catch(() => {}));
   }
   updateTimes();
 }
 
 window.__ESW = S;
-window.__ESW_API = { exportVideo, pickMime, addSfx, parseScript };
+window.__ESW_API = {
+  exportVideo, pickMime, addSfx, parseScript,
+  isIOS, isSafariUA, mimeCandidates,
+  fonts: () => FONTS, sfxList: () => SFX_LIST, svgStickers: () => SVG_STICKERS,
+  shareExport, canShareFile
+};
 
 init();
 })();
