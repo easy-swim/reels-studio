@@ -249,7 +249,7 @@ function renderSfx(kind, sr, dur) {
         const st = k * 0.055;
         if (t >= st) {
           const u = t - st;
-          v += Math.sin(2 * Math.PI * f * u) * Math.exp(-u * 11) * 0.17;
+          v += Math.sin(2 * Math.PI * f * u) * Math.exp(-u * 11) * 0.29;
         }
       });
     } else if (kind === 'type') {
@@ -261,7 +261,7 @@ function renderSfx(kind, sr, dur) {
       const f = 900 + 760 * Math.min(1, t / 0.24) + 42 * Math.sin(2 * Math.PI * 7 * t);
       ph += 2 * Math.PI * f / sr;
       const env = Math.min(1, t / 0.05) * clamp(1 - (t - 0.5) / 0.3, 0, 1);
-      v = (Math.sin(ph) * 0.34 + Math.sin(2 * ph) * 0.07) * env;
+      v = (Math.sin(ph) * 0.46 + Math.sin(2 * ph) * 0.1) * env;
     } else if (kind === 'bell') {
       // 알림벨 — 두 음 + 긴 여운
       v = (Math.sin(2 * Math.PI * 880 * t) * 0.46 + Math.sin(2 * Math.PI * 1320 * t) * 0.22 + Math.sin(2 * Math.PI * 2640 * t) * 0.08);
@@ -287,7 +287,7 @@ function renderSfx(kind, sr, dur) {
         const st = k * 0.082;
         if (t >= st) {
           const u = t - st;
-          v += (Math.sin(2 * Math.PI * f * u) * 0.46 + Math.sin(4 * Math.PI * f * u) * 0.14) * Math.exp(-u * 5.6) * 0.34;
+          v += (Math.sin(2 * Math.PI * f * u) * 0.46 + Math.sin(4 * Math.PI * f * u) * 0.14) * Math.exp(-u * 5.6) * 0.52;
         }
       });
     } else if (kind === 'drumroll') {
