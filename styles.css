@@ -136,8 +136,8 @@ body.zoom .expand-btn{background:rgba(255,255,255,.95)}
 .tl-inner{position:relative;padding:4px 0 6px;min-width:100%}
 .ruler{
   height:15px;margin:0 6px;position:relative;
-  background:repeating-linear-gradient(90deg,#DCD5E6 0 1px,transparent 1px 100%);
-  background-size:var(--tickw,30px) 5px;background-repeat:repeat-x;background-position:0 0;
+  background:repeating-linear-gradient(90deg,#CFC7DC 0 1px,transparent 1px 100%);
+  background-size:var(--tickw,30px) 6px;background-repeat:repeat-x;background-position:0 0;
   cursor:pointer;
 }
 .ruler span{position:absolute;top:3px;font-size:8.5px;color:#A9A2B6;font-weight:700;transform:translateX(-50%)}
@@ -270,22 +270,22 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 .sticker-grid button:active{background:var(--lilac-soft)}
 .sticker-grid img{width:70%;height:70%;object-fit:contain}
 
-.font-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:4px}
+.font-grid{display:flex;gap:6px;overflow-x:auto;padding-bottom:5px;-webkit-overflow-scrolling:touch;margin-bottom:2px}
 .font-grid button{
-  background:#fff;border-radius:11px;box-shadow:var(--shadow);padding:6px 9px;text-align:left;
+  flex:0 0 auto;width:96px;background:#fff;border-radius:11px;box-shadow:var(--shadow);padding:7px 9px;text-align:left;
   border:1px solid #F6F0E6;line-height:1.2;overflow:hidden;
 }
-.font-grid button .fn{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.font-grid button .fn{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .font-grid button .lb{font-size:9px;color:var(--muted);font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .font-grid button.on{box-shadow:0 0 0 2px var(--lilac)}
 
 .preset-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
 .preset{
-  flex:0 0 auto;width:76px;height:50px;border-radius:11px;background:#F4F1FA;display:grid;place-items:center;
+  flex:0 0 auto;width:88px;height:52px;border-radius:11px;background:#F4F1FA;display:grid;place-items:center;
   overflow:hidden;border:2px solid #fff;box-shadow:var(--shadow);font-size:11px;
 }
 .preset.on{box-shadow:0 0 0 2px var(--lilac)}
-.preset span{transform:scale(.42);transform-origin:center;display:block;pointer-events:none}
+.preset span{display:block;pointer-events:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 
 .swatches{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:2px}
 .swatches button{width:24px;height:24px;border-radius:8px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}

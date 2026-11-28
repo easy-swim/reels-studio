@@ -1070,32 +1070,44 @@ async function exportVideo() {
 
   const chunks = [];
   rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  rec.onerror = e => { window.__expError = String((e && e.error && e.error.name) || e); };
   const stopped = new Promise(res => { rec.onstop = res; });
 
-  // 재생 위치 0으로, 첫 클립 준비
+  // 재생 위치 0으로, 첫 클립 준비 (프리롤: 영상이 실제로 움직인 뒤에 녹화 시작)
   S.playhead = 0; P.active = -1;
   unmuteClips();
   S.clips.forEach(c => { if (c.kind === 'video') { try { c.el.playbackRate = c.speed; c.el.currentTime = c.in; } catch (e) {} } });
-  await sleep(120);
-
-  rec.start(250);
-  await sleep(80);
-  const t0 = performance.now();
-  P.active = -1;
+  await sleep(140);
   syncActiveClip(0, true);
-  const audioAt = ac.currentTime + 0.05;
+
+  const waitFrom = performance.now();
+  while (performance.now() - waitFrom < 1600) {
+    const c0 = S.clips[0];
+    if (!c0 || c0.kind !== 'video' || c0.el.currentTime > c0.in + 0.04) break;
+    await sleep(30);
+  }
+  const first = S.clips[0];
+  const startOffset = (first && first.kind === 'video') ? Math.max(0, (first.el.currentTime - first.in) / first.speed) : 0;
+
+  rec.start(150);
+  await sleep(60);
+  const t0 = performance.now();
+  const audioAt = ac.currentTime + 0.02;
   S.audios.forEach(a => {
     if (!a.buffer) return;
-    if (a.start > dur) return;
+    if (a.start + a.buffer.duration <= startOffset) return;
+    let delay = a.start - startOffset;
+    let bufOff = 0;
+    if (delay < 0) { bufOff = -delay; delay = 0; }
     const src = ac.createBufferSource(); src.buffer = a.buffer;
     const g = ac.createGain(); g.gain.value = a.vol;
     src.connect(g); g.connect(exportGain);
-    try { src.start(audioAt + a.start); EX.nodes.push({ src, g }); } catch (e) {}
+    try { src.start(audioAt + delay, bufOff); EX.nodes.push({ src, g }); } catch (e) {}
   });
 
   await new Promise(resolve => {
     function frame() {
-      const t = (performance.now() - t0) / 1000;
+      const t = startOffset + (performance.now() - t0) / 1000;
       if (EX.cancel || t >= dur) { resolve(); return; }
       drawComposite(ctx, W, H, Math.min(t, dur));
       syncActiveClip(t, true);
@@ -1115,6 +1127,14 @@ async function exportVideo() {
 
   const type = mime.split(';')[0];
   const blob = new Blob(chunks, { type });
+  window.__lastExport = { size: blob.size, chunks: chunks.length, mime, err: window.__expError || null };
+  if (!blob.size) {
+    $('#expTitle').textContent = '영상을 만들지 못했어요';
+    $('#expNote').textContent = '화면을 켜 둔 채 다시 시도해 주세요. (' + (window.__expError || 'no data') + ')';
+    $('#expCancel').classList.add('hidden');
+    toast('영상 데이터가 비었어요. 다시 시도해 주세요');
+    return;
+  }
   const ext = type === 'video/mp4' ? 'mp4' : 'webm';
   const name = '이지스윔_릴스_' + new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '') + '.' + ext;
   const url = URL.createObjectURL(blob);
