@@ -1017,9 +1017,9 @@ const EX = { busy: false, cancel: false, nodes: [] };
 function mimeCandidates() {
   if (!window.MediaRecorder) return [];
   const list = [
+    'video/mp4',
     'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
     'video/mp4;codecs=avc1.42E01E',
-    'video/mp4',
     'video/webm;codecs=vp9,opus',
     'video/webm;codecs=vp8,opus',
     'video/webm'
@@ -1090,7 +1090,7 @@ async function recordAttempt(mime, dur) {
   await new Promise(resolve => {
     function frame() {
       const t = startOffset + (performance.now() - t0) / 1000;
-      if (EX.cancel || t >= dur) { resolve(); return; }
+      if (EX.cancel || t >= dur || recErr) { resolve(); return; }
       drawComposite(ctx, W, H, Math.min(t, dur));
       syncActiveClip(t, true);
       $('#expBar').style.width = Math.round((t / dur) * 100) + '%';
@@ -1132,7 +1132,7 @@ async function exportVideo() {
   try { await Promise.all(FONTS.map(f => document.fonts.load(`800 40px ${f.css}`).catch(() => {}))); } catch (e) {}
 
   let blob = null, used = '', lastErr = '', tries = 0;
-  const maxTries = Math.min(cands.length, 2);
+  const maxTries = cands.length;
   for (let i = 0; i < maxTries; i++) {
     if (EX.cancel) break;
     tries = i + 1;
@@ -1151,7 +1151,7 @@ async function exportVideo() {
   if (EX.cancel) { closeSheet(); toast('저장을 취소했어요'); return; }
   if (!blob || blob.size < 12000) {
     $('#expTitle').textContent = '영상을 만들지 못했어요';
-    $('#expNote').textContent = '화면을 켜 둔 채 한 번 더 시도해 주세요. (' + (lastErr || 'no data') + ')';
+    $('#expNote').textContent = '이 브라우저에서는 영상 인코딩이 막혀 있어요. 아이폰 사파리에서 열면 저장돼요. (' + (lastErr || 'no data') + ')';
     $('#expCancel').classList.add('hidden');
     toast('영상 데이터가 비었어요. 다시 시도해 주세요');
     return;
