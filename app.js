@@ -735,6 +735,7 @@ function selectedAudio() {
 
 function selectItem(type, id) {
   S.sel = { type, id };
+  syncOverlayDom();
   markSelection();
   renderTimeline();
   renderPanel();
@@ -1146,6 +1147,7 @@ function renderAll() {
   renderPanel();
   renderFrame();
   updateTimes();
+  $('#stageEmpty').style.display = S.clips.length ? 'none' : '';
   autosaveSoon();
 }
 let saveTimer;
@@ -1498,6 +1500,7 @@ function applyScript() {
   S.playhead = made[0].start;
   S.sel = { type: 'sub', id: made[0].id };
   renderAll();
+  seekTo(made[0].start);
   toast(rows.length + '개 자막을 한 번에 넣었어요');
 }
 
@@ -1848,6 +1851,9 @@ function init() {
   }
   updateTimes();
 }
+
+window.__ESW = S;
+window.__ESW_API = { exportVideo, pickMime, addSfx, parseScript };
 
 init();
 })();
