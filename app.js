@@ -1197,7 +1197,7 @@ function renderAll() {
   renderPanel();
   renderFrame();
   updateTimes();
-  $('#stageEmpty').style.display = S.clips.length ? 'none' : '';
+  $('#stageEmpty').style.display = (S.clips.length || S.subs.length || S.stickers.length) ? 'none' : '';
   autosaveSoon();
 }
 let saveTimer;
